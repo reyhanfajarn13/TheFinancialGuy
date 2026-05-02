@@ -3,6 +3,7 @@ from telegram.ext import ContextTypes
 
 from app.transaction_parser import parse_transaction
 from app.google_sheets import append_transaction
+from app.report_generator import generate_report
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -11,8 +12,27 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Kirim transaksi kamu seperti:\n"
         "- makan siang 35000\n"
         "- gaji 8900000\n"
-        "- beli saham BBCA 500000"
+        "- beli saham BBCA 500000\n\n"
+        "Command yang tersedia:\n"
+        "/daily - Report hari ini\n"
+        "/weekly - Report 7 hari terakhir\n"
+        "/monthly - Report bulan berjalan"
     )
+
+
+async def daily_report(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    report = generate_report("daily")
+    await update.message.reply_text(report)
+
+
+async def weekly_report(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    report = generate_report("weekly")
+    await update.message.reply_text(report)
+
+
+async def monthly_report(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    report = generate_report("monthly")
+    await update.message.reply_text(report)
 
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
